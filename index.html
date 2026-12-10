@@ -22,6 +22,7 @@
   --shadow:0 10px 30px rgba(11,60,115,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
 html{scroll-behavior:smooth}
 body{
   font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -63,6 +64,26 @@ section{scroll-margin-top:90px}
 }
 .nav a:hover{background:var(--blue-100);color:var(--blue-700)}
 
+.header-actions{display:flex;align-items:center;gap:10px}
+.btn-login{
+  padding:9px 22px;border-radius:999px;border:0;cursor:pointer;
+  background:var(--blue-700);color:#fff;font:inherit;font-weight:600;font-size:.9rem;
+  transition:.2s;
+}
+.btn-login:hover{background:var(--blue-900)}
+
+.header-user{
+  display:flex;align-items:center;gap:10px;
+  padding:6px 8px 6px 16px;border-radius:999px;
+  background:var(--blue-050);border:1px solid var(--blue-100);
+}
+.header-user-name{font-size:.88rem;font-weight:600;color:var(--blue-900)}
+.header-user-out{
+  border:0;background:var(--blue-700);color:#fff;border-radius:999px;
+  padding:6px 14px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.header-user-out:hover{background:var(--blue-900)}
+
 .hero{
   background:linear-gradient(135deg,var(--blue-900) 0%,var(--blue-700) 55%,var(--green-700) 100%);
   color:#fff;padding:78px 0 88px;position:relative;overflow:hidden;
@@ -92,11 +113,15 @@ section{scroll-margin-top:90px}
 .btn{
   display:inline-block;padding:13px 28px;border-radius:999px;
   text-decoration:none;font-weight:600;font-size:.95rem;transition:.25s;
+  border:0;font-family:inherit;cursor:pointer;
 }
 .btn-primary{background:var(--green-500);color:#fff;box-shadow:0 8px 22px rgba(40,160,106,.35)}
 .btn-primary:hover{background:#22905e;transform:translateY(-2px)}
-.btn-ghost{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.6);color:#fff;background:transparent}
 .btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.btn-outline{background:#fff;color:var(--blue-900);border:1.5px solid var(--blue-100)}
+.btn-outline:hover{background:var(--blue-050);border-color:var(--blue-500)}
+.btn-sm{padding:8px 16px;font-size:.85rem}
 
 .section{padding:66px 0}
 .section.alt{background:linear-gradient(180deg,var(--blue-050),#ffffff)}
@@ -110,22 +135,7 @@ section{scroll-margin-top:90px}
   width:64px;height:4px;border-radius:4px;
   background:linear-gradient(90deg,var(--blue-700),var(--green-500));
 }
-.section-sub{color:var(--muted);margin-bottom:30px;max-width:720px}
-
-.wip{
-  border:2px dashed #b9d3ee;
-  background:repeating-linear-gradient(45deg,#f7fbff,#f7fbff 12px,#eef6ff 12px,#eef6ff 24px);
-  border-radius:var(--radius);
-  padding:40px 26px;
-  text-align:center;
-  color:var(--muted);
-  font-weight:600;
-  letter-spacing:.03em;
-}
-.wip small{
-  display:block;font-size:.82rem;font-weight:500;
-  margin-top:8px;color:#8aa2b8;letter-spacing:0;
-}
+.section-sub{color:var(--muted);margin-bottom:30px;max-width:760px}
 
 .about-grid{
   display:grid;
@@ -149,9 +159,10 @@ section{scroll-margin-top:90px}
   content:"";width:10px;height:10px;border-radius:3px;
   background:var(--green-500);flex:none;
 }
-.info-card .wip{padding:26px 18px;font-size:.92rem;flex:1;display:flex;flex-direction:column;justify-content:center}
 .info-card p{color:var(--ink);font-size:.95rem}
 .info-card p + p{margin-top:10px}
+.info-card ul{margin:0 0 0 20px;font-size:.95rem;color:var(--ink)}
+.info-card li{margin-bottom:6px}
 .info-card .project-name{
   font-size:1.35rem;font-weight:700;
   color:var(--green-700);
@@ -263,6 +274,13 @@ section{scroll-margin-top:90px}
   color:var(--muted);
   font-size:.95rem;
 }
+.blog-meta{
+  color:var(--muted);
+  font-size:.85rem;
+  margin-bottom:12px;
+  padding-bottom:12px;
+  border-bottom:1px dashed var(--blue-100);
+}
 .blog-content{
   color:var(--ink);
   font-size:.95rem;
@@ -280,13 +298,163 @@ section{scroll-margin-top:90px}
 .blog-content table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.9rem}
 .blog-content th,.blog-content td{border:1px solid var(--blue-100);padding:8px;text-align:left;vertical-align:top}
 .blog-content th{background:var(--blue-050)}
-.blog-video{
-  display:block;
-  width:100%;
-  max-width:100%;
-  border-radius:12px;
-  margin-top:8px;
-  background:#000;
+
+.auth-card{
+  background:#fff;
+  border:1px solid var(--blue-100);
+  border-radius:calc(var(--radius) + 6px);
+  box-shadow:var(--shadow);
+  padding:32px;
+  max-width:600px;
+}
+.auth-card h3{font-size:1.28rem;color:var(--blue-900);margin-bottom:6px}
+.auth-card .hint{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.auth-card code{
+  background:var(--blue-050);border:1px solid var(--blue-100);
+  padding:1px 6px;border-radius:6px;font-size:.86em;color:var(--blue-900);
+}
+.field{margin-bottom:16px}
+.field label{
+  display:block;font-size:.88rem;font-weight:600;
+  color:var(--blue-900);margin-bottom:6px;
+}
+.field input[type=text],
+.field input[type=password],
+.field input[type=date],
+.field input[type=file],
+.field select,
+.field textarea{
+  width:100%;padding:12px 14px;
+  border:1.5px solid var(--blue-100);border-radius:12px;
+  font:inherit;font-size:.95rem;color:var(--ink);background:#fff;
+  transition:.2s;
+}
+.field textarea{min-height:150px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--blue-500);
+  box-shadow:0 0 0 4px rgba(47,128,237,.12);
+}
+.form-row{display:grid;grid-template-columns:200px 1fr;gap:16px}
+@media(max-width:640px){.form-row{grid-template-columns:1fr}}
+.auth-msg{font-size:.9rem;margin-top:12px;min-height:1.3em}
+.auth-msg.error{color:#b00020}
+.auth-msg.ok{color:var(--green-700)}
+.auth-msg.info{color:var(--muted)}
+
+/* ---------- МОДАЛЬНОЕ ОКНО ВХОДА ---------- */
+.modal-overlay{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(11,60,115,.45);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal{
+  position:relative;
+  width:min(560px,100%);
+  max-height:calc(100vh - 40px);
+  overflow-y:auto;
+  background:#fff;border-radius:calc(var(--radius) + 4px);
+  box-shadow:0 24px 60px rgba(11,60,115,.3);
+  padding:34px 30px;
+}
+.modal-close{
+  position:absolute;top:12px;right:14px;
+  width:36px;height:36px;border-radius:50%;border:0;
+  background:var(--blue-050);color:var(--blue-900);
+  font-size:1.4rem;line-height:1;cursor:pointer;transition:.2s;
+}
+.modal-close:hover{background:var(--blue-100)}
+body.modal-open{overflow:hidden}
+.modal .auth-card{border:0;box-shadow:none;padding:0;max-width:none}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- АДМИН-ПАНЕЛЬ ---------- */
+.admin-panel{margin-top:10px}
+.admin-topbar{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  background:linear-gradient(135deg,var(--blue-900),var(--green-700));
+  color:#fff;border-radius:calc(var(--radius) + 6px);
+  padding:22px 26px;margin-bottom:22px;
+  box-shadow:0 14px 34px rgba(11,60,115,.22);
+}
+.admin-identity{display:flex;align-items:center;gap:14px}
+.admin-avatar{
+  width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;flex:none;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.3);
+  font-weight:700;letter-spacing:.05em;
+}
+.admin-name{font-weight:700;font-size:1.05rem}
+.admin-role{font-size:.85rem;color:#cfe3f7}
+
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab-btn{
+  padding:10px 20px;border-radius:999px;
+  border:1.5px solid var(--blue-100);background:#fff;color:var(--blue-900);
+  font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.tab-btn:hover{background:var(--blue-050);border-color:var(--blue-500)}
+.tab-btn.is-active{background:var(--blue-700);border-color:var(--blue-700);color:#fff}
+
+.tab-panel{
+  display:none;background:#fff;border:1px solid var(--blue-100);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;
+}
+.tab-panel.is-active{display:block}
+.panel-head{margin-bottom:20px}
+.panel-head h3{font-size:1.15rem;color:var(--blue-900);margin-bottom:4px}
+.panel-head .hint{color:var(--muted);font-size:.88rem}
+
+.table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.data-table th,.data-table td{
+  border-bottom:1px solid var(--blue-100);
+  padding:10px 12px;text-align:left;vertical-align:top;
+}
+.data-table th{
+  background:var(--blue-050);color:var(--blue-900);
+  font-weight:600;white-space:nowrap;
+}
+.data-table tr:last-child td{border-bottom:0}
+
+.chip{
+  display:inline-block;padding:3px 10px;border-radius:999px;
+  font-size:.78rem;font-weight:600;
+  background:var(--blue-100);color:var(--blue-900);
+}
+.chip.green{background:var(--green-100);color:var(--green-700)}
+.chip.grey{background:#eef2f6;color:var(--muted)}
+.chip.red{background:#fdecec;color:#b00020}
+
+.empty{
+  color:var(--muted);font-size:.92rem;
+  text-align:center;padding:26px 12px;
+  border:1.5px dashed var(--blue-100);border-radius:12px;margin-top:16px;
+}
+
+.checkbox-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:8px;margin-top:4px;
+}
+.checkbox-grid label{
+  display:flex;align-items:center;gap:9px;
+  font-size:.89rem;padding:9px 12px;
+  border:1px solid var(--blue-100);border-radius:10px;
+  cursor:pointer;transition:.2s;background:#fff;
+}
+.checkbox-grid label:hover{border-color:var(--blue-500);background:var(--blue-050)}
+.checkbox-grid input{accent-color:var(--green-500);width:16px;height:16px;flex:none}
+.checkbox-grid small{color:var(--muted)}
+
+.pwd-form{
+  max-width:520px;margin-bottom:26px;padding-bottom:26px;
+  border-bottom:1px solid var(--blue-100);
+}
+.log-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.log-toolbar select{
+  padding:9px 14px;border:1.5px solid var(--blue-100);border-radius:10px;
+  font:inherit;font-size:.88rem;background:#fff;color:var(--ink);
 }
 
 .site-footer{
@@ -313,6 +481,8 @@ section{scroll-margin-top:90px}
   .team-block{padding:28px 18px 34px}
   .team-grid{grid-template-columns:1fr;gap:18px}
   .avatar{width:100px;height:100px}
+  .auth-card{padding:24px 20px}
+  .tab-panel{padding:20px 16px}
 }
 </style>
 </head>
@@ -330,9 +500,16 @@ section{scroll-margin-top:90px}
       <a href="#about">О проекте</a>
       <a href="#team">Команда</a>
       <a href="#service">Сервис</a>
-      <a href="#auth">Авторизация</a>
+      <a href="#auth" id="nav-auth">Кабинет</a>
       <a href="#blog">Блог</a>
     </nav>
+    <div class="header-actions">
+      <button class="btn-login" id="header-login" type="button">Войти</button>
+      <div class="header-user" id="header-user" hidden>
+        <span class="header-user-name" id="header-user-name"></span>
+        <button type="button" class="header-user-out" id="header-logout">Выйти</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -361,7 +538,6 @@ section{scroll-margin-top:90px}
         <article class="info-card">
           <h3>Название проекта</h3>
           <p class="project-name">«Горемыка»</p>
-          <p style="color:var(--muted);font-size:.88rem"></p>
         </article>
 
         <article class="info-card">
@@ -370,16 +546,6 @@ section{scroll-margin-top:90px}
             Сервис представляет собой адаптивную веб-версию для комплексной поддержки людей,
             переживающих утрату близкого или иной глубокий кризис.
           </p>
-        </article>
-
-        <article class="info-card">
-          <h3>Используемые технологии</h3>
-          <div class="wip">На доработке</div>
-        </article>
-
-        <article class="info-card">
-          <h3>Этапы разработки проекта</h3>
-          <div class="wip">На доработке</div>
         </article>
       </div>
 
@@ -489,16 +655,200 @@ section{scroll-margin-top:90px}
   <section class="section alt" id="service">
     <div class="container">
       <h2 class="section-title">Сервис</h2>
-      <p class="section-sub">Основной функционал приложения.</p>
-      <div class="wip">На доработке<small>Раздел находится в разработке</small></div>
+      <p class="section-sub">
+        «Горемыка» помогает людям, переживающим утрату близкого или иной глубокий кризис.
+        Приложение снижает нагрузку на человека в остром состоянии, собирает нужную информацию
+        в одном месте и даёт простой доступ к помощи.
+      </p>
+
+      <div class="about-grid">
+        <article class="info-card">
+          <h3>Цель и аудитория</h3>
+          <p>Сервис автоматизирует и упрощает получение информационной, психологической и эмоциональной помощи.</p>
+          <p>Целевая аудитория: люди в горе, их родственники и друзья.</p>
+        </article>
+
+        <article class="info-card">
+          <h3>Принципы работы</h3>
+          <p>
+            Пользователи отличаются сниженной концентрацией и повышенной чувствительностью.
+            Поэтому ключевые принципы сервиса: бережность, конфиденциальность, максимальная
+            простота и отсутствие лишних шагов.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Самопомощь</h3>
+          <ul>
+            <li>дневник настроения с заметками;</li>
+            <li>упражнения самопомощи;</li>
+            <li>руководства о проживании утраты;</li>
+            <li>чек-листы для трудных ситуаций.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h3>Помощь специалистов и сообщества</h3>
+          <ul>
+            <li>каталог специалистов и запись на приём;</li>
+            <li>группы поддержки;</li>
+            <li>сообщения и комментарии;</li>
+            <li>горячие линии экстренной помощи и техника заземления.</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="section-sub" style="margin-top:30px;margin-bottom:0">
+        Функциональность сервиса проверялась на уровне маршрутов API и базы данных в ходе спринтов.
+        Отчёты о тестировании публикуются в блоге.
+      </p>
     </div>
   </section>
 
-  <section class="section" id="auth">
+  <section class="section" id="auth" hidden>
     <div class="container">
-      <h2 class="section-title">Авторизация и роли пользователей</h2>
-      <p class="section-sub">Регистрация, вход и разграничение прав доступа.</p>
-      <div class="wip">На доработке<small>Раздел находится в разработке</small></div>
+      <h2 class="section-title">Кабинет участника</h2>
+      <p class="section-sub">
+        Служебный кабинет проекта. Все участники могут публиковать отчёты.
+        Разделы «Пользователи» и «Журнал событий» доступны только проект-менеджеру.
+      </p>
+
+      <div class="admin-panel" id="admin-panel">
+
+        <div class="admin-topbar">
+          <div class="admin-identity">
+            <div class="admin-avatar" id="admin-avatar">—</div>
+            <div>
+              <div class="admin-name" id="admin-name">—</div>
+              <div class="admin-role" id="admin-role">—</div>
+            </div>
+          </div>
+          <button class="btn btn-ghost" type="button" id="logout-btn" style="padding:10px 24px">Выйти</button>
+        </div>
+
+        <div class="admin-tabs" role="tablist">
+          <button class="tab-btn is-active" type="button" data-tab="tab-reports">Отчёты</button>
+          <button class="tab-btn" type="button" data-tab="tab-new">Добавить отчёт</button>
+          <button class="tab-btn" type="button" data-tab="tab-users" data-pm-only hidden>Пользователи</button>
+          <button class="tab-btn" type="button" data-tab="tab-logs" data-pm-only hidden>Журнал</button>
+        </div>
+
+        <div class="tab-panel is-active" id="tab-reports">
+          <div class="panel-head">
+            <h3>Отчёты проекта</h3>
+            <p class="hint">Отчёты, добавленные участниками команды. Они же отображаются в блоге.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Дата</th><th>Отчёт</th><th>Автор</th>
+                  <th>Ответственные</th><th>Роль</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="reports-tbody"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="reports-empty" hidden>Отчётов пока нет. Добавьте первый.</p>
+        </div>
+
+        <div class="tab-panel" id="tab-new">
+          <div class="panel-head">
+            <h3>Новый отчёт</h3>
+            <p class="hint">Отчёт появится в блоге на главной странице. Автор фиксируется автоматически.</p>
+          </div>
+          <form id="report-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="rep-date">Дата</label>
+                <input id="rep-date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="rep-title">Заголовок</label>
+                <input id="rep-title" type="text" required maxlength="140"
+                       placeholder="Например: Отчёт по итогам спринта">
+              </div>
+            </div>
+            <div class="field">
+              <label for="rep-body">Текст отчёта</label>
+              <textarea id="rep-body" placeholder="Краткое содержание отчёта..."></textarea>
+            </div>
+            <div class="field">
+              <label for="rep-file">Или прикрепите файл .docx (необязательно)</label>
+              <input id="rep-file" type="file" accept=".docx">
+              <p class="hint" style="margin-top:6px">Файл преобразуется в текст и сохранится вместе с отчётом.</p>
+            </div>
+            <div class="field">
+              <label>Ответственные за отчёт</label>
+              <div class="checkbox-grid" id="resp-list"></div>
+              <p class="hint" style="margin-top:8px">Автор добавляется автоматически.</p>
+            </div>
+            <button class="btn btn-primary" type="submit">Опубликовать отчёт</button>
+            <p class="auth-msg" id="report-msg" role="status"></p>
+          </form>
+        </div>
+
+        <div class="tab-panel" id="tab-users">
+          <div class="panel-head">
+            <h3>Пользователи и пароли</h3>
+            <p class="hint">Пароли хранятся только в виде хешей (SHA-256 и соль) и не отображаются.</p>
+          </div>
+          <form id="pwd-form" class="pwd-form" autocomplete="off">
+            <div class="field">
+              <label for="pwd-user">Учётная запись</label>
+              <select id="pwd-user"></select>
+            </div>
+            <div class="field">
+              <label for="pwd-new">Новый пароль (не короче 6 символов)</label>
+              <input id="pwd-new" type="password" minlength="6" required autocomplete="new-password">
+            </div>
+            <div class="field">
+              <label for="pwd-new2">Повторите пароль</label>
+              <input id="pwd-new2" type="password" minlength="6" required autocomplete="new-password">
+            </div>
+            <button class="btn btn-primary" type="submit">Задать пароль</button>
+            <p class="auth-msg" id="pwd-msg" role="status"></p>
+          </form>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Логин</th><th>Участник</th><th>Роль</th><th>Курс</th><th>Пароль</th></tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-logs">
+          <div class="panel-head">
+            <h3>Журнал событий</h3>
+            <p class="hint">Кто входил, кто добавлял отчёты, кто менял пароли.</p>
+          </div>
+          <div class="log-toolbar">
+            <select id="log-filter">
+              <option value="">Все события</option>
+              <option value="login">Входы</option>
+              <option value="login-fail">Неудачные входы</option>
+              <option value="logout">Выходы</option>
+              <option value="report-add">Добавление отчётов</option>
+              <option value="report-del">Удаление отчётов</option>
+              <option value="pass-set">Смена паролей</option>
+              <option value="setup">Первичная настройка</option>
+            </select>
+            <button class="btn btn-outline btn-sm" type="button" id="log-clear">Очистить журнал</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Время</th><th>Событие</th><th>Пользователь</th><th>Роль</th><th>Подробности</th></tr>
+              </thead>
+              <tbody id="logs-tbody"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="logs-empty" hidden>Журнал пуст.</p>
+        </div>
+
+      </div>
     </div>
   </section>
 
@@ -516,9 +866,6 @@ section{scroll-margin-top:90px}
           </div>
           <h3>Начало работы над проектом</h3>
         </article>
-      </div>
-
-      <div class="blog-grid" id="blog-grid">
 
         <article class="blog-post" data-sort="2026-09-12">
           <div class="blog-head">
@@ -550,149 +897,1093 @@ section{scroll-margin-top:90px}
   </div>
 </footer>
 
+<!-- Модальное окно входа -->
+<div class="modal-overlay" id="auth-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <button class="modal-close" type="button" id="auth-modal-close" aria-label="Закрыть">×</button>
+    <h2 class="visually-hidden" id="auth-modal-title">Вход в кабинет</h2>
+
+    <div class="auth-card" id="setup-card" hidden>
+      <h3>Первичная настройка</h3>
+      <p class="hint">
+        Пароли не хранятся в коде страницы. В браузере сохраняются только хеши (SHA-256 и соль).
+        Задайте пароль для учётной записи проект-менеджера. Он сможет выдать пароли остальным
+        участникам в разделе «Пользователи».
+      </p>
+      <form id="setup-form" autocomplete="off">
+        <div class="field">
+          <label for="setup-pass">Пароль проект-менеджера (логин <code>smurov</code>)</label>
+          <input id="setup-pass" type="password" minlength="6" required autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="setup-pass2">Повторите пароль</label>
+          <input id="setup-pass2" type="password" minlength="6" required autocomplete="new-password">
+        </div>
+        <button class="btn btn-primary" type="submit">Сохранить пароль</button>
+        <p class="auth-msg" id="setup-msg" role="status"></p>
+      </form>
+    </div>
+
+    <div class="auth-card" id="login-card" hidden>
+      <h3>Вход в кабинет</h3>
+      <p class="hint">Введите логин и пароль, выданные проект-менеджером.</p>
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label for="login-user">Логин</label>
+          <input id="login-user" type="text" required autocomplete="username" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="login-pass">Пароль</label>
+          <input id="login-pass" type="password" required autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary" type="submit">Войти</button>
+        <p class="auth-msg" id="login-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
-  const monthNames = ['января','февраля','марта','апреля','мая','июня',
-                      'июля','августа','сентября','октября','ноября','декабря'];
+'use strict';
 
-  const reports = [
-    { file: '10.09 Отчет предпроектное исследование и спецификация требований.docx', role: 'Аналитик', year: 2026 },
-    { file: '22.09 Проектировка структуры БД.docx', role: 'Проектировщик', year: 2026 },
-    { file: '24.09 Программа приёмочного тестирования.docx', role: 'Аналитик', year: 2026 },
-  ];
+/* =========================================================
+   0. МЕЛКИЕ УТИЛИТЫ
+   ========================================================= */
+const $  = function(sel, root){ return (root || document).querySelector(sel); };
+const $$ = function(sel, root){
+  return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+};
 
-  const grid = document.getElementById('blog-grid');
+const MONTHS = ['января','февраля','марта','апреля','мая','июня',
+                'июля','августа','сентября','октября','ноября','декабря'];
 
-  function parseFileName(name){
-    const base = name.replace(/\.docx$/i, '');
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function formatDateRu(iso){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if(!m) return iso || '';
+  const monthIndex = parseInt(m[2], 10) - 1;
+  if(monthIndex < 0 || monthIndex > 11) return iso;
+  return parseInt(m[3], 10) + ' ' + MONTHS[monthIndex] + ' ' + m[1];
+}
+function todayIso(){
+  const d = new Date();
+  const p = function(n){ return String(n).padStart(2, '0'); };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function initials(name){
+  return String(name).split(/\s+/).filter(Boolean).slice(0, 2)
+    .map(function(w){ return w.charAt(0).toUpperCase(); }).join('');
+}
+function setMsg(el, text, kind){
+  if(!el) return;
+  el.textContent = text || '';
+  el.className = 'auth-msg' + (kind ? ' ' + kind : '');
+}
+function textToHtml(text){
+  return String(text).split(/\n{2,}/).map(function(block){
+    return '<p>' + escapeHtml(block).replace(/\n/g, '<br>') + '</p>';
+  }).join('');
+}
+
+const SHA256_K = new Uint32Array([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+
+function rotr(x, n){ return ((x >>> n) | (x << (32 - n))) >>> 0; }
+
+function sha256Bytes(msg){
+  const H = new Uint32Array([
+    0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+    0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+  ]);
+  const len = msg.length;
+  const bitLenHi = Math.floor(len / 536870912);
+  const bitLenLo = (len * 8) >>> 0;
+
+  const padded = new Uint8Array((len + 9 + 63) & ~63);
+  padded.set(msg);
+  padded[len] = 0x80;
+
+  const dv = new DataView(padded.buffer);
+  dv.setUint32(padded.length - 8, bitLenHi);
+  dv.setUint32(padded.length - 4, bitLenLo);
+
+  const w = new Uint32Array(64);
+
+  for(let off = 0; off < padded.length; off += 64){
+    for(let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
+
+    for(let i = 16; i < 64; i++){
+      const x = w[i - 15], y = w[i - 2];
+      const s0 = (rotr(x, 7) ^ rotr(x, 18) ^ (x >>> 3)) >>> 0;
+      const s1 = (rotr(y, 17) ^ rotr(y, 19) ^ (y >>> 10)) >>> 0;
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+
+    let a = H[0], b = H[1], c = H[2], d = H[3],
+        e = H[4], f = H[5], g = H[6], h = H[7];
+
+    for(let i = 0; i < 64; i++){
+      const S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+      const ch = ((e & f) ^ (~e & g)) >>> 0;
+      const t1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+      const S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+      const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+      const t2 = (S0 + maj) >>> 0;
+
+      h = g; g = f; f = e; e = (d + t1) >>> 0;
+      d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+    H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+    H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+
+  const out = new Uint8Array(32);
+  const odv = new DataView(out.buffer);
+  for(let i = 0; i < 8; i++) odv.setUint32(i * 4, H[i]);
+  return out;
+}
+
+function toUtf8(str){
+  if(typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+  const out = [];
+  for(let i = 0; i < str.length; i++){
+    let c = str.charCodeAt(i);
+    if(c < 0x80) out.push(c);
+    else if(c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+    else if(c < 0xd800 || c >= 0xe000){
+      out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }else{
+      i++;
+      const c2 = 0x10000 + (((c & 0x3ff) << 10) | (str.charCodeAt(i) & 0x3ff));
+      out.push(0xf0 | (c2 >> 18), 0x80 | ((c2 >> 12) & 63),
+               0x80 | ((c2 >> 6) & 63), 0x80 | (c2 & 63));
+    }
+  }
+  return new Uint8Array(out);
+}
+
+function bytesToHex(bytes){
+  let s = '';
+  for(let i = 0; i < bytes.length; i++) s += bytes[i].toString(16).padStart(2, '0');
+  return s;
+}
+
+const HASH_ROUNDS = 5000;
+
+function derivePassword(password, salt){
+  let acc = sha256Bytes(toUtf8(salt + '|' + password));
+  for(let i = 0; i < HASH_ROUNDS; i++){
+    const buf = new Uint8Array(acc.length + 4);
+    buf.set(acc, 0);
+    buf[acc.length]     = (i >>> 24) & 255;
+    buf[acc.length + 1] = (i >>> 16) & 255;
+    buf[acc.length + 2] = (i >>> 8) & 255;
+    buf[acc.length + 3] = i & 255;
+    acc = sha256Bytes(buf);
+  }
+  return bytesToHex(acc);
+}
+
+function randomSalt(len){
+  const bytes = new Uint8Array(len || 16);
+  if(window.crypto && window.crypto.getRandomValues){
+    window.crypto.getRandomValues(bytes);
+  }else{
+    for(let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  }
+  return bytesToHex(bytes);
+}
+
+function safeEqual(a, b){
+  if(typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for(let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+const KEY = {
+  AUTH:     'goremyka.auth.v1',
+  REPORTS:  'goremyka.reports.v1',
+  LOGS:     'goremyka.logs.v1',
+  ATTEMPTS: 'goremyka.attempts.v1'
+};
+const SESSION_KEY = 'goremyka.session.v1';
+
+function load(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  }catch(e){ return fallback; }
+}
+function save(key, value){
+  try{
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  }catch(e){
+    console.warn('Не удалось сохранить данные:', e);
+    return false;
+  }
+}
+
+const USERS = [
+  { login:'smurov',     name:'Смуров Михаил',       course:'4 курс, ПМИб-23',  role:'ПМ' },
+  { login:'shimkovich', name:'Шимкович Артем',      course:'4 курс, ПИЭ-23',   role:'Разработчик' },
+  { login:'frolov',     name:'Фролов Владислав',    course:'3 курс, ПМИб-24',  role:'Разработчик' },
+  { login:'volovik',    name:'Воловик Олег',        course:'4 курс, МОАИС-23', role:'Тестировщик' },
+  { login:'gamidov',    name:'Гамидов Амин',        course:'2 курс, МОАИС-25', role:'Тестировщик' },
+  { login:'krutikova',  name:'Крутикова Екатерина', course:'2 курс, МОАИС-25', role:'Проектировщик' },
+  { login:'targaev',    name:'Таргаев Никита',      course:'4 курс, МОАИС-23', role:'Проектировщик' },
+  { login:'snytko',     name:'Снытко Дмитрий',      course:'4 курс, ПМИб-23',  role:'Аналитик' },
+  { login:'kotov',      name:'Котов Илья',          course:'2 курс, ПМИб-25',  role:'Аналитик' }
+];
+
+const usersByLogin = {};
+USERS.forEach(function(u){ usersByLogin[u.login] = u; });
+
+function getUserName(login){
+  return usersByLogin[login] ? usersByLogin[login].name : login;
+}
+function getUserRole(login){
+  return usersByLogin[login] ? usersByLogin[login].role : '—';
+}
+
+const PRESET_CREDENTIALS = {};
+
+function ensurePresetCredentials(){
+  if(Object.keys(PRESET_CREDENTIALS).length === 0) return;
+  const auth = load(KEY.AUTH, {});
+  let changed = false;
+  Object.keys(PRESET_CREDENTIALS).forEach(function(login){
+    if(!auth[login]){
+      auth[login] = PRESET_CREDENTIALS[login];
+      changed = true;
+    }
+  });
+  if(changed) save(KEY.AUTH, auth);
+}
+
+function getAuthStore(){ return load(KEY.AUTH, {}); }
+
+function isConfigured(){
+  const auth = getAuthStore();
+  return !!(auth['smurov'] && auth['smurov'].hash);
+}
+
+function setUserPassword(login, password){
+  if(!usersByLogin[login]) return false;
+  const auth = getAuthStore();
+  const salt = randomSalt(16);
+  auth[login] = { salt: salt, hash: derivePassword(password, salt) };
+  return save(KEY.AUTH, auth);
+}
+
+function addLog(type, user, details){
+  const logs = load(KEY.LOGS, []);
+  logs.push({
+    t: new Date().toISOString(),
+    type: type,
+    login: user ? user.login : null,
+    name: user ? user.name : null,
+    role: user ? user.role : null,
+    details: details || ''
+  });
+  if(logs.length > 1500) logs.splice(0, logs.length - 1500);
+  save(KEY.LOGS, logs);
+}
+
+const LOG_LABELS = {
+  'login':       'Вход',
+  'login-fail':  'Неудачный вход',
+  'logout':      'Выход',
+  'report-add':  'Добавлен отчёт',
+  'report-del':  'Удалён отчёт',
+  'pass-set':    'Смена пароля',
+  'setup':       'Первичная настройка'
+};
+const LOG_CHIP = {
+  'login':      'green',
+  'login-fail': 'red',
+  'logout':     'grey',
+  'report-add': 'green',
+  'report-del': 'red',
+  'pass-set':   '',
+  'setup':      ''
+};
+
+function getReports(){ return load(KEY.REPORTS, []); }
+
+function createReportId(){
+  return 'r' + Date.now() + Math.random().toString(36).slice(2, 6);
+}
+
+function deleteReportById(id, session){
+  const all = getReports();
+  const idx = all.findIndex(function(r){ return r.id === id; });
+  if(idx === -1) return false;
+  const rep = all[idx];
+  if(session.role !== 'ПМ' && session.login !== rep.author) return false;
+  all.splice(idx, 1);
+  save(KEY.REPORTS, all);
+  addLog('report-del', session, 'Удалён отчёт «' + rep.title + '»');
+  return true;
+}
+const SESSION_TTL = 8 * 60 * 60 * 1000;
+
+function setSession(user){
+  try{
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      login: user.login,
+      name: user.name,
+      role: user.role,
+      exp: Date.now() + SESSION_TTL
+    }));
+  }catch(e){ /* ignore */ }
+}
+function getSession(){
+  try{
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !s.exp || s.exp < Date.now()){
+      sessionStorage.removeItem(SESSION_KEY);
+      return null;
+    }
+    if(!usersByLogin[s.login]) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function clearSession(){
+  try{ sessionStorage.removeItem(SESSION_KEY); }catch(e){}
+}
+
+const MAX_ATTEMPTS = 5;
+const LOCK_MS = 60 * 1000;
+
+function getAttempts(){ return load(KEY.ATTEMPTS, {}); }
+function getLockSeconds(login){
+  const a = getAttempts()[login];
+  if(!a || !a.until) return 0;
+  const left = a.until - Date.now();
+  return left > 0 ? Math.ceil(left / 1000) : 0;
+}
+function registerFail(login){
+  const all = getAttempts();
+  const rec = all[login] || { count: 0, until: 0 };
+  rec.count += 1;
+  if(rec.count >= MAX_ATTEMPTS){
+    rec.count = 0;
+    rec.until = Date.now() + LOCK_MS;
+  }
+  all[login] = rec;
+  save(KEY.ATTEMPTS, all);
+}
+function clearFails(login){
+  const all = getAttempts();
+  if(all[login]){
+    delete all[login];
+    save(KEY.ATTEMPTS, all);
+  }
+}
+
+function verifyLogin(login, password){
+  const user = usersByLogin[login];
+  if(!user) return { ok: false, message: 'Неверный логин или пароль.' };
+
+  const auth = getAuthStore();
+  const rec = auth[login];
+  if(!rec || !rec.hash){
+    return { ok: false, message: 'Для этой учётной записи пароль ещё не задан. Обратитесь к проект-менеджеру.' };
+  }
+
+  const hash = derivePassword(password, rec.salt);
+  if(!safeEqual(hash, rec.hash)){
+    return { ok: false, message: 'Неверный логин или пароль.' };
+  }
+  return { ok: true, user: user };
+}
+
+function sortBlog(){
+  const grid = $('#blog-grid');
+  if(!grid) return;
+  const posts = $$('.blog-post', grid);
+  posts.sort(function(a, b){
+    return (a.dataset.sort || '').localeCompare(b.dataset.sort || '');
+  });
+  posts.forEach(function(p){ grid.appendChild(p); });
+}
+
+function createBlogPost(opts){
+  const grid = $('#blog-grid');
+  if(!grid) return null;
+
+  const article = document.createElement('article');
+  article.className = 'blog-post';
+  article.dataset.sort = opts.sortKey || '';
+  if(opts.dynamic) article.dataset.dynamic = '1';
+
+  const head = document.createElement('div');
+  head.className = 'blog-head';
+
+  const dateEl = document.createElement('span');
+  dateEl.className = 'blog-date';
+  dateEl.textContent = opts.dateLabel || '';
+
+  const roleEl = document.createElement('span');
+  roleEl.className = 'blog-role';
+  roleEl.textContent = opts.role || '';
+
+  head.appendChild(dateEl);
+  head.appendChild(roleEl);
+
+  const titleEl = document.createElement('h3');
+  titleEl.textContent = opts.title || '';
+
+  article.appendChild(head);
+  article.appendChild(titleEl);
+
+  if(opts.metaHtml){
+    const meta = document.createElement('p');
+    meta.className = 'blog-meta';
+    meta.innerHTML = opts.metaHtml;
+    article.appendChild(meta);
+  }
+  if(opts.contentHtml){
+    const content = document.createElement('div');
+    content.className = 'blog-content';
+    content.innerHTML = opts.contentHtml;
+    article.appendChild(content);
+  }
+
+  grid.appendChild(article);
+  return article;
+}
+
+function renderDynamicBlogPosts(){
+  const grid = $('#blog-grid');
+  if(!grid) return;
+
+  $$('[data-dynamic]', grid).forEach(function(el){ el.remove(); });
+
+  const reports = getReports().slice().sort(function(a, b){
+    return (a.date || '').localeCompare(b.date || '');
+  });
+
+  reports.forEach(function(rep){
+    const responsible = (rep.responsible || []);
+    const metaParts = ['Автор: <strong>' + escapeHtml(getUserName(rep.author)) + '</strong>'];
+    if(responsible.length > 1){
+      metaParts.push('Ответственные: ' + responsible.map(function(l){
+        return escapeHtml(getUserName(l));
+      }).join(', '));
+    }
+    createBlogPost({
+      dynamic: true,
+      sortKey: rep.date,
+      dateLabel: formatDateRu(rep.date),
+      role: rep.role,
+      title: rep.title,
+      metaHtml: metaParts.join(' · '),
+      contentHtml: rep.html || ''
+    });
+  });
+
+  sortBlog();
+}
+
+const DOCX_REPORTS = [
+  { file: '10.09 Отчет предпроектное исследование и спецификация требований.docx', role: 'Аналитик', year: 2026 },
+  { file: '22.09 Проектировка структуры БД.docx', role: 'Проектировщик', year: 2026 },
+  { file: '24.09 Программа приёмочного тестирования.docx', role: 'Аналитик', year: 2026 }
+];
+
+function waitForMammoth(timeoutMs){
+  return new Promise(function(resolve){
+    const start = Date.now();
+    (function check(){
+      if(typeof window.mammoth !== 'undefined' && window.mammoth.convertToHtml) resolve(window.mammoth);
+      else if(Date.now() - start > timeoutMs) resolve(null);
+      else setTimeout(check, 120);
+    })();
+  });
+}
+
+function buildUrlCandidates(file){
+  const set = new Set();
+  set.add('reports/' + file);
+  set.add('reports/' + encodeURI(file));
+  set.add('reports/' + encodeURIComponent(file));
+  set.add('./reports/' + encodeURIComponent(file));
+  return Array.from(set);
+}
+
+async function fetchReportFile(file){
+  const bust = '?v=' + Date.now();
+  const candidates = buildUrlCandidates(file);
+  for(let i = 0; i < candidates.length; i++){
+    try{
+      const res = await fetch(candidates[i] + bust, { cache: 'no-store' });
+      if(res.ok){
+        const buf = await res.arrayBuffer();
+        if(buf.byteLength > 0) return buf;
+      }
+    }catch(e){ /* пробуем следующий вариант */ }
+  }
+  return null;
+}
+
+async function loadDocxReports(){
+  const mammothLib = await waitForMammoth(6000);
+  if(!mammothLib) return;
+
+  for(let i = 0; i < DOCX_REPORTS.length; i++){
+    const item = DOCX_REPORTS[i];
+    const base = item.file.replace(/\.docx$/i, '');
     const m = base.match(/^(\d{1,2})\.(\d{1,2})\s+(.+)$/);
-    if(!m) return null;
-    return { day: parseInt(m[1],10), month: parseInt(m[2],10), title: m[3].trim() };
+    if(!m) continue;
+
+    const day = parseInt(m[1], 10);
+    const month = parseInt(m[2], 10);
+    const title = m[3].trim();
+
+    const buf = await fetchReportFile(item.file);
+    if(!buf) continue;
+
+    try{
+      const result = await mammothLib.convertToHtml({ arrayBuffer: buf });
+      createBlogPost({
+        dynamic: false,
+        sortKey: item.year + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0'),
+        dateLabel: day + ' ' + MONTHS[month - 1] + ' ' + item.year,
+        role: item.role,
+        title: title,
+        contentHtml: result.value
+      });
+    }catch(e){ /* пропускаем повреждённый файл */ }
+  }
+  sortBlog();
+}
+
+function updateAuthModalContent(){
+  const setupCard = $('#setup-card');
+  const loginCard = $('#login-card');
+  if(!setupCard || !loginCard) return;
+
+  if(isConfigured()){
+    setupCard.hidden = true;
+    loginCard.hidden = false;
+  }else{
+    setupCard.hidden = false;
+    loginCard.hidden = true;
+  }
+}
+
+function openAuthModal(){
+  const modal = $('#auth-modal');
+  if(!modal) return;
+
+  updateAuthModalContent();
+  setMsg($('#setup-msg'), '', 'info');
+  setMsg($('#login-msg'), '', 'info');
+
+  modal.hidden = false;
+  document.body.classList.add('modal-open');
+
+  const firstInput = modal.querySelector('.auth-card:not([hidden]) input');
+  if(firstInput){
+    setTimeout(function(){ firstInput.focus(); }, 60);
+  }
+}
+
+function closeAuthModal(){
+  const modal = $('#auth-modal');
+  if(!modal || modal.hidden) return;
+  modal.hidden = true;
+  document.body.classList.remove('modal-open');
+}
+
+function renderAuthState(){
+  const session = getSession();
+  const authSection = $('#auth');
+  const loginBtn = $('#header-login');
+  const userBox = $('#header-user');
+
+  if(session){
+    if(authSection) authSection.hidden = false;
+    if(loginBtn) loginBtn.hidden = true;
+    if(userBox) userBox.hidden = false;
+    const nameEl = $('#header-user-name');
+    if(nameEl) nameEl.textContent = session.name + ' · ' + session.role;
+    renderPanel(session);
+    closeAuthModal();
+  }else{
+    if(authSection) authSection.hidden = true;
+    if(loginBtn) loginBtn.hidden = false;
+    if(userBox) userBox.hidden = true;
+    updateAuthModalContent();
+  }
+}
+
+function switchTab(id){
+  $$('.tab-btn').forEach(function(b){
+    b.classList.toggle('is-active', b.dataset.tab === id);
+  });
+  $$('.tab-panel').forEach(function(p){
+    p.classList.toggle('is-active', p.id === id);
+  });
+}
+
+function renderPanel(session){
+  const user = usersByLogin[session.login];
+  $('#admin-avatar').textContent = initials(session.name);
+  $('#admin-name').textContent = session.name;
+  $('#admin-role').textContent = session.role + (user ? ' · ' + user.course : '');
+
+  const isPM = session.role === 'ПМ';
+  $$('[data-pm-only]').forEach(function(el){ el.hidden = !isPM; });
+
+  switchTab('tab-reports');
+
+  renderReportsTable(session);
+  renderUsersTable();
+  renderLogsTable();
+  fillResponsibleList(session);
+  fillPasswordSelect();
+
+  const dateInput = $('#rep-date');
+  if(dateInput && !dateInput.value) dateInput.value = todayIso();
+}
+
+function renderReportsTable(session){
+  const tbody = $('#reports-tbody');
+  if(!tbody) return;
+
+  const reports = getReports().slice().sort(function(a, b){
+    return (b.date || '').localeCompare(a.date || '');
+  });
+
+  tbody.innerHTML = '';
+  const empty = $('#reports-empty');
+  if(empty) empty.hidden = reports.length > 0;
+
+  reports.forEach(function(rep){
+    const tr = document.createElement('tr');
+
+    const responsibleNames = (rep.responsible || []).map(function(l){
+      return escapeHtml(getUserName(l));
+    }).join(', ');
+
+    const canDelete = session.role === 'ПМ' || session.login === rep.author;
+
+    tr.innerHTML =
+      '<td>' + escapeHtml(formatDateRu(rep.date)) + '</td>' +
+      '<td><strong>' + escapeHtml(rep.title) + '</strong></td>' +
+      '<td>' + escapeHtml(getUserName(rep.author)) + '</td>' +
+      '<td>' + responsibleNames + '</td>' +
+      '<td><span class="chip green">' + escapeHtml(rep.role) + '</span></td>' +
+      '<td>' + (canDelete
+        ? '<button class="btn btn-outline btn-sm" type="button" data-del="' + rep.id + '">Удалить</button>'
+        : '') + '</td>';
+
+    tbody.appendChild(tr);
+  });
+}
+
+function fillResponsibleList(session){
+  const wrap = $('#resp-list');
+  if(!wrap) return;
+
+  wrap.innerHTML = '';
+  USERS.forEach(function(u){
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.value = u.login;
+
+    const span = document.createElement('span');
+    span.innerHTML = escapeHtml(u.name) + ' <small>· ' + escapeHtml(u.role) + '</small>';
+
+    label.appendChild(input);
+    label.appendChild(span);
+    wrap.appendChild(label);
+  });
+}
+
+function fillPasswordSelect(){
+  const select = $('#pwd-user');
+  if(!select) return;
+  select.innerHTML = USERS.map(function(u){
+    return '<option value="' + escapeHtml(u.login) + '">' +
+             escapeHtml(u.name) + ' (' + escapeHtml(u.login) + ') · ' + escapeHtml(u.role) +
+           '</option>';
+  }).join('');
+}
+
+function renderUsersTable(){
+  const tbody = $('#users-tbody');
+  if(!tbody) return;
+
+  const auth = getAuthStore();
+  tbody.innerHTML = '';
+
+  USERS.forEach(function(u){
+    const has = !!(auth[u.login] && auth[u.login].hash);
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><code>' + escapeHtml(u.login) + '</code></td>' +
+      '<td>' + escapeHtml(u.name) + '</td>' +
+      '<td><span class="chip">' + escapeHtml(u.role) + '</span></td>' +
+      '<td>' + escapeHtml(u.course) + '</td>' +
+      '<td>' + (has
+        ? '<span class="chip green">задан</span>'
+        : '<span class="chip grey">не задан</span>') + '</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function renderLogsTable(){
+  const tbody = $('#logs-tbody');
+  if(!tbody) return;
+
+  const filter = $('#log-filter') ? $('#log-filter').value : '';
+  let logs = load(KEY.LOGS, []);
+
+  if(filter){
+    logs = logs.filter(function(l){ return l.type === filter; });
+  }
+  logs = logs.slice().reverse();
+
+  tbody.innerHTML = '';
+  const empty = $('#logs-empty');
+  if(empty) empty.hidden = logs.length > 0;
+
+  logs.forEach(function(l){
+    const tr = document.createElement('tr');
+    const when = new Date(l.t);
+    const label = LOG_LABELS[l.type] || l.type;
+    const chipClass = LOG_CHIP[l.type] || '';
+
+    tr.innerHTML =
+      '<td style="white-space:nowrap">' + escapeHtml(when.toLocaleString('ru-RU')) + '</td>' +
+      '<td><span class="chip ' + chipClass + '">' + escapeHtml(label) + '</span></td>' +
+      '<td>' + escapeHtml(l.name || '—') + '</td>' +
+      '<td>' + escapeHtml(l.role || '—') + '</td>' +
+      '<td>' + escapeHtml(l.details || '') + '</td>';
+
+    tbody.appendChild(tr);
+  });
+}
+
+function handleSetup(e){
+  e.preventDefault();
+  const msg = $('#setup-msg');
+  const p1 = $('#setup-pass').value;
+  const p2 = $('#setup-pass2').value;
+
+  if(p1.length < 6){ setMsg(msg, 'Пароль должен содержать минимум 6 символов.', 'error'); return; }
+  if(p1 !== p2){ setMsg(msg, 'Пароли не совпадают.', 'error'); return; }
+
+  if(!setUserPassword('smurov', p1)){
+    setMsg(msg, 'Не удалось сохранить пароль.', 'error');
+    return;
   }
 
-  function buildSortKey(y,m,d){
-    return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  addLog('setup', { login: 'smurov', name: 'Смуров Михаил', role: 'ПМ' },
+         'Задан пароль проект-менеджера');
+
+  $('#setup-form').reset();
+  renderAuthState();
+  setMsg($('#login-msg'), 'Пароль сохранён. Войдите в кабинет.', 'ok');
+
+  const loginInput = $('#login-user');
+  if(loginInput) setTimeout(function(){ loginInput.focus(); }, 60);
+}
+
+function handleLogin(e){
+  e.preventDefault();
+  const msg = $('#login-msg');
+  const loginInput = $('#login-user');
+  const passInput = $('#login-pass');
+
+  const login = loginInput.value.trim().toLowerCase();
+  const pass = passInput.value;
+
+  if(!login || !pass){ setMsg(msg, 'Заполните логин и пароль.', 'error'); return; }
+
+  const lockLeft = getLockSeconds(login);
+  if(lockLeft > 0){
+    setMsg(msg, 'Слишком много попыток. Повторите через ' + lockLeft + ' с.', 'error');
+    return;
   }
 
-  function formatDateRu(y,m,d){
-    return `${d} ${monthNames[m-1]} ${y}`;
+  const res = verifyLogin(login, pass);
+
+  if(!res.ok){
+    registerFail(login);
+    addLog('login-fail', usersByLogin[login] || { login: login, name: '—', role: '—' },
+           'Неудачная попытка входа');
+    setMsg(msg, res.message, 'error');
+    return;
   }
 
-  function sortBlog(){
-    const posts = Array.from(grid.querySelectorAll('.blog-post'));
-    posts.sort((a,b) => (a.dataset.sort || '').localeCompare(b.dataset.sort || ''));
-    posts.forEach(p => grid.appendChild(p));
-  }
+  clearFails(login);
+  setSession(res.user);
+  addLog('login', res.user, 'Вход выполнен');
+  passInput.value = '';
+  setMsg(msg, '', 'info');
+  renderAuthState();
+}
 
-  function createPost(dateStr, sortKey, role, title, contentNode){
-    const article = document.createElement('article');
-    article.className = 'blog-post';
-    article.dataset.sort = sortKey;
+function handleLogout(){
+  const session = getSession();
+  if(session) addLog('logout', session, 'Выход из кабинета');
+  clearSession();
+  renderAuthState();
+}
 
-    const head = document.createElement('div');
-    head.className = 'blog-head';
-    const dateEl = document.createElement('span');
-    dateEl.className = 'blog-date';
-    dateEl.textContent = dateStr;
-    const roleEl = document.createElement('span');
-    roleEl.className = 'blog-role';
-    roleEl.textContent = role;
-    head.appendChild(dateEl);
-    head.appendChild(roleEl);
+async function handleReportSubmit(e){
+  e.preventDefault();
 
-    const titleEl = document.createElement('h3');
-    titleEl.textContent = title;
+  const session = getSession();
+  if(!session) return;
 
-    article.appendChild(head);
-    article.appendChild(titleEl);
+  const msg = $('#report-msg');
+  const date = $('#rep-date').value;
+  const title = $('#rep-title').value.trim();
+  const bodyText = $('#rep-body').value.trim();
+  const fileInput = $('#rep-file');
+  const file = fileInput.files && fileInput.files[0];
 
-    if(contentNode){
-      const contentEl = document.createElement('div');
-      contentEl.className = 'blog-content';
-      contentEl.appendChild(contentNode);
-      article.appendChild(contentEl);
+  if(!date){ setMsg(msg, 'Укажите дату отчёта.', 'error'); return; }
+  if(!title){ setMsg(msg, 'Укажите заголовок отчёта.', 'error'); return; }
+  if(!bodyText && !file){ setMsg(msg, 'Добавьте текст отчёта или файл .docx.', 'error'); return; }
+
+  let html = '';
+  let source = 'text';
+
+  if(file){
+    if(!/\.docx$/i.test(file.name)){
+      setMsg(msg, 'Поддерживаются только файлы .docx.', 'error');
+      return;
     }
-    grid.appendChild(article);
-  }
-
-  function buildUrlCandidates(file){
-    const nfc = file.normalize('NFC');
-    const set = new Set();
-    set.add('reports/' + file);
-    set.add('reports/' + encodeURI(file));
-    set.add('reports/' + encodeURIComponent(file));
-    set.add('reports/' + encodeURIComponent(nfc));
-    set.add('./reports/' + encodeURIComponent(file));
-    return Array.from(set);
-  }
-
-  async function fetchReport(file){
-    const bust = '?v=' + Date.now();
-    for(const base of buildUrlCandidates(file)){
-      try{
-        const res = await fetch(base + bust, { cache: 'no-store' });
-        if(res.ok){
-          const buf = await res.arrayBuffer();
-          if(buf.byteLength > 0) return buf;
-        }
-      }catch(e){}
+    if(file.size > 2 * 1024 * 1024){
+      setMsg(msg, 'Файл слишком большой (максимум 2 МБ).', 'error');
+      return;
     }
-    throw new Error('файл не найден');
+
+    const mammothLib = await waitForMammoth(8000);
+    if(!mammothLib){
+      setMsg(msg, 'Не удалось загрузить конвертер документов. Попробуйте позже.', 'error');
+      return;
+    }
+    try{
+      const buf = await file.arrayBuffer();
+      const result = await mammothLib.convertToHtml({ arrayBuffer: buf });
+      html = result.value || '';
+      source = 'docx';
+    }catch(err){
+      setMsg(msg, 'Не удалось прочитать файл .docx.', 'error');
+      return;
+    }
   }
 
-  function waitForMammoth(timeoutMs){
-    return new Promise((resolve) => {
-      const start = Date.now();
-      (function check(){
-        if(typeof window.mammoth !== 'undefined' && window.mammoth.convertToHtml){
-          resolve(window.mammoth);
-        }else if(Date.now() - start > timeoutMs){
-          resolve(null);
-        }else{
-          setTimeout(check, 120);
-        }
-      })();
+  if(bodyText){
+    html = textToHtml(bodyText) + html;
+  }
+
+  if(html.length > 200000){
+    setMsg(msg, 'Содержимое отчёта слишком большое. Сократите текст или файл.', 'error');
+    return;
+  }
+
+  const checked = $$('#resp-list input:checked').map(function(i){ return i.value; });
+  const responsible = [session.login].concat(checked.filter(function(l){
+    return l !== session.login;
+  }));
+
+  const report = {
+    id: createReportId(),
+    date: date,
+    title: title,
+    html: html,
+    author: session.login,
+    responsible: responsible,
+    role: session.role,
+    createdAt: new Date().toISOString(),
+    source: source
+  };
+
+  const all = getReports();
+  all.push(report);
+
+  if(!save(KEY.REPORTS, all)){
+    setMsg(msg, 'Не удалось сохранить отчёт: хранилище браузера переполнено.', 'error');
+    return;
+  }
+
+  addLog('report-add', session, 'Отчёт «' + title + '» от ' + formatDateRu(date));
+
+  $('#report-form').reset();
+  $('#rep-date').value = todayIso();
+  fillResponsibleList(session);
+  renderReportsTable(session);
+  renderDynamicBlogPosts();
+
+  setMsg(msg, 'Отчёт опубликован и добавлен в блог.', 'ok');
+  switchTab('tab-reports');
+}
+
+function handlePasswordChange(e){
+  e.preventDefault();
+
+  const session = getSession();
+  if(!session || session.role !== 'ПМ') return;
+
+  const msg = $('#pwd-msg');
+  const login = $('#pwd-user').value;
+  const p1 = $('#pwd-new').value;
+  const p2 = $('#pwd-new2').value;
+
+  if(p1.length < 6){ setMsg(msg, 'Пароль должен содержать минимум 6 символов.', 'error'); return; }
+  if(p1 !== p2){ setMsg(msg, 'Пароли не совпадают.', 'error'); return; }
+  if(!usersByLogin[login]){ setMsg(msg, 'Неизвестная учётная запись.', 'error'); return; }
+
+  if(!setUserPassword(login, p1)){
+    setMsg(msg, 'Не удалось сохранить пароль.', 'error');
+    return;
+  }
+
+  addLog('pass-set', session, 'Задан пароль для ' + getUserName(login) + ' (' + login + ')');
+  $('#pwd-form').reset();
+  renderUsersTable();
+  renderLogsTable();
+  setMsg(msg, 'Пароль для «' + getUserName(login) + '» сохранён.', 'ok');
+}
+
+function init(){
+  ensurePresetCredentials();
+
+  $$('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ switchTab(btn.dataset.tab); });
+  });
+
+  const logoutBtn = $('#logout-btn');
+  if(logoutBtn) logoutBtn.addEventListener('click', handleLogout);
+  const headerLogout = $('#header-logout');
+  if(headerLogout) headerLogout.addEventListener('click', handleLogout);
+
+  const headerLogin = $('#header-login');
+  if(headerLogin) headerLogin.addEventListener('click', openAuthModal);
+
+  const modalClose = $('#auth-modal-close');
+  if(modalClose) modalClose.addEventListener('click', closeAuthModal);
+
+  const authModal = $('#auth-modal');
+  if(authModal){
+    authModal.addEventListener('click', function(e){
+      if(e.target === authModal) closeAuthModal();
     });
   }
 
-  async function loadReports(){
-    const mammothLib = await waitForMammoth(8000);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAuthModal();
+  });
 
-    for(const report of reports){
-      const parsed = parseFileName(report.file);
-      if(!parsed) continue;
-
-      const dateStr = formatDateRu(report.year, parsed.month, parsed.day);
-      const sortKey = buildSortKey(report.year, parsed.month, parsed.day);
-
-      const contentEl = document.createElement('div');
-
-      if(!mammothLib){
-        contentEl.innerHTML = '<p style="color:#b00020">Не загрузилась библиотека mammoth.js.</p>';
-        createPost(dateStr, sortKey, report.role, parsed.title, contentEl);
-        continue;
+  const navAuth = $('#nav-auth');
+  if(navAuth){
+    navAuth.addEventListener('click', function(e){
+      if(!getSession()){
+        e.preventDefault();
+        openAuthModal();
       }
-
-      try{
-        const buf = await fetchReport(report.file);
-        const result = await mammothLib.convertToHtml({ arrayBuffer: buf });
-        contentEl.innerHTML = result.value;
-      }catch(err){
-        contentEl.innerHTML = '<p style="color:#b00020">Не удалось загрузить отчёт: ' +
-          report.file + '</p>';
-      }
-
-      createPost(dateStr, sortKey, report.role, parsed.title, contentEl);
-    }
-
-    sortBlog();
+    });
   }
 
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', loadReports);
-  }else{
-    loadReports();
+  const setupForm = $('#setup-form');
+  if(setupForm) setupForm.addEventListener('submit', handleSetup);
+
+  const loginForm = $('#login-form');
+  if(loginForm) loginForm.addEventListener('submit', handleLogin);
+
+  const reportForm = $('#report-form');
+  if(reportForm) reportForm.addEventListener('submit', handleReportSubmit);
+
+  const pwdForm = $('#pwd-form');
+  if(pwdForm) pwdForm.addEventListener('submit', handlePasswordChange);
+
+  const reportsTbody = $('#reports-tbody');
+  if(reportsTbody){
+    reportsTbody.addEventListener('click', function(e){
+      const btn = e.target.closest('[data-del]');
+      if(!btn) return;
+      const session = getSession();
+      if(!session) return;
+      if(!confirm('Удалить этот отчёт?')) return;
+      if(deleteReportById(btn.dataset.del, session)){
+        renderReportsTable(session);
+        renderLogsTable();
+        renderDynamicBlogPosts();
+      }
+    });
   }
+
+  const logFilter = $('#log-filter');
+  if(logFilter) logFilter.addEventListener('change', renderLogsTable);
+
+  const logClear = $('#log-clear');
+  if(logClear){
+    logClear.addEventListener('click', function(){
+      const session = getSession();
+      if(!session || session.role !== 'ПМ') return;
+      if(!confirm('Очистить журнал событий? Действие необратимо.')) return;
+      save(KEY.LOGS, []);
+      renderLogsTable();
+    });
+  }
+
+  const dateInput = $('#rep-date');
+  if(dateInput) dateInput.value = todayIso();
+
+  renderAuthState();
+
+  renderDynamicBlogPosts();
+  loadDocxReports();
+}
+window.GoremykaAuth = {
+  makeHash: function(password){
+    const salt = randomSalt(16);
+    return { salt: salt, hash: derivePassword(password, salt) };
+  },
+  makePresetBlock: function(map){
+    const lines = Object.keys(map).map(function(login){
+      const rec = this.makeHash(map[login]);
+      return "  " + login + ": { salt: '" + rec.salt + "', hash: '" + rec.hash + "' }";
+    }, this);
+    return "const PRESET_CREDENTIALS = {\n" + lines.join(",\n") + "\n};";
+  }
+};
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+}else{
+  init();
+}
+
 })();
 </script>
 

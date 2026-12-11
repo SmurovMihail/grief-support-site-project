@@ -230,6 +230,7 @@ section{scroll-margin-top:90px}
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
   gap:24px;
+  align-items:stretch;
 }
 .blog-post{
   background:#fff;
@@ -238,6 +239,10 @@ section{scroll-margin-top:90px}
   padding:26px;
   box-shadow:var(--shadow);
   transition:transform .25s ease,box-shadow .25s ease;
+  height:500px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
 }
 .blog-post:hover{
   transform:translateY(-5px);
@@ -246,6 +251,7 @@ section{scroll-margin-top:90px}
 .blog-head{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px;
   margin-bottom:14px;
+  flex:none;
 }
 .blog-date{
   display:inline-block;
@@ -269,6 +275,7 @@ section{scroll-margin-top:90px}
   font-size:1.1rem;
   color:var(--blue-900);
   margin-bottom:10px;
+  flex:none;
 }
 .blog-post p{
   color:var(--muted);
@@ -280,14 +287,27 @@ section{scroll-margin-top:90px}
   margin-bottom:12px;
   padding-bottom:12px;
   border-bottom:1px dashed var(--blue-100);
+  flex:none;
 }
 .blog-content{
   color:var(--ink);
   font-size:.95rem;
   line-height:1.65;
   margin-top:6px;
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  padding-right:10px;
+  overflow-wrap:break-word;
+  word-wrap:break-word;
 }
+.blog-content::-webkit-scrollbar{width:6px}
+.blog-content::-webkit-scrollbar-track{background:var(--blue-050);border-radius:3px}
+.blog-content::-webkit-scrollbar-thumb{background:#c5d9ee;border-radius:3px}
+.blog-content::-webkit-scrollbar-thumb:hover{background:var(--blue-500)}
+.blog-content{scrollbar-width:thin;scrollbar-color:#c5d9ee var(--blue-050)}
 .blog-content p{margin-bottom:10px}
+.blog-content p:last-child{margin-bottom:0}
 .blog-content h1,.blog-content h2,.blog-content h3{
   color:var(--blue-900);
   font-size:1.02rem;
@@ -341,7 +361,6 @@ section{scroll-margin-top:90px}
 .auth-msg.ok{color:var(--green-700)}
 .auth-msg.info{color:var(--muted)}
 
-/* ---------- МОДАЛЬНОЕ ОКНО ВХОДА ---------- */
 .modal-overlay{
   position:fixed;inset:0;z-index:100;
   background:rgba(11,60,115,.45);
@@ -368,7 +387,6 @@ body.modal-open{overflow:hidden}
 .modal .auth-card{border:0;box-shadow:none;padding:0;max-width:none}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- АДМИН-ПАНЕЛЬ ---------- */
 .admin-panel{margin-top:10px}
 .admin-topbar{
   display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
@@ -483,6 +501,7 @@ body.modal-open{overflow:hidden}
   .avatar{width:100px;height:100px}
   .auth-card{padding:24px 20px}
   .tab-panel{padding:20px 16px}
+  .blog-post{height:440px;padding:22px}
 }
 </style>
 </head>
@@ -873,14 +892,16 @@ body.modal-open{overflow:hidden}
             <span class="blog-role">ПМ</span>
           </div>
           <h3>Тренинг</h3>
-          <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;">
-            <iframe
-              src="https://www.youtube.com/embed/ntRQbzrI9Is?si=aWZZ6W3ppft-g9iL"
-              title="Тренинг"
-              style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+          <div class="blog-content">
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;">
+              <iframe
+                src="https://www.youtube.com/embed/ntRQbzrI9Is?si=aWZZ6W3ppft-g9iL"
+                title="Тренинг"
+                style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
           </div>
         </article>
 
@@ -897,7 +918,6 @@ body.modal-open{overflow:hidden}
   </div>
 </footer>
 
-<!-- Модальное окно входа -->
 <div class="modal-overlay" id="auth-modal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
     <button class="modal-close" type="button" id="auth-modal-close" aria-label="Закрыть">×</button>
@@ -947,9 +967,6 @@ body.modal-open{overflow:hidden}
 (function(){
 'use strict';
 
-/* =========================================================
-   0. МЕЛКИЕ УТИЛИТЫ
-   ========================================================= */
 const $  = function(sel, root){ return (root || document).querySelector(sel); };
 const $$ = function(sel, root){
   return Array.prototype.slice.call((root || document).querySelectorAll(sel));
@@ -1253,7 +1270,7 @@ function setSession(user){
       role: user.role,
       exp: Date.now() + SESSION_TTL
     }));
-  }catch(e){ /* ignore */ }
+  }catch(e){}
 }
 function getSession(){
   try{
@@ -1442,7 +1459,7 @@ async function fetchReportFile(file){
         const buf = await res.arrayBuffer();
         if(buf.byteLength > 0) return buf;
       }
-    }catch(e){ /* пробуем следующий вариант */ }
+    }catch(e){}
   }
   return null;
 }
@@ -1474,7 +1491,7 @@ async function loadDocxReports(){
         title: title,
         contentHtml: result.value
       });
-    }catch(e){ /* пропускаем повреждённый файл */ }
+    }catch(e){}
   }
   sortBlog();
 }
